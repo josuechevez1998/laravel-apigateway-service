@@ -1,0 +1,22 @@
+services:
+    getway:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        container_name: php81
+        restart: unless-stopped
+        ports:
+            - "8000:80"
+        volumes:
+            - .:/var/www/html
+        environment:
+            # Variables de entorno típicas de Laravel / PHP apps
+            APP_ENV: local
+            APP_DEBUG: 1
+            #APP_KEY: base64:changeme
+        networks:
+        - ollama_network
+
+networks:
+    ollama_network:
+        external: true
